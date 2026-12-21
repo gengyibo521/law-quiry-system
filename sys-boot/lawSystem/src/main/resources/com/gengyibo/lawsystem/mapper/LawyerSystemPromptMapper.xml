@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+
+<!-- 命名空间必须和你的 Mapper 接口全类名一致 -->
+
+<mapper namespace="com.gengyibo.lawsystem.mapper.LawyerSystemPromptMapper">
+
+    <delete id="deleteById">
+
+        update lawyer_system_prompt
+
+        set is_deleted = 1
+
+        where lawyer_id = #{lawyerId}
+
+    </delete>
+
+
+
+    <!-- 1. 根据 lawyerId 查询当前有效提示词（核心） -->
+
+    <select id="selectByLawyerId" resultType="com.gengyibo.lawsystem.entity.AIEntity.LawyerSystemPrompt">
+
+        select id,
+
+               lawyer_id    as lawyerId,
+
+               system_prompt as systemPrompt,
+
+               is_default   as isDefault,
+
+               create_time  as createTime,
+
+               update_time  as updateTime,
+
+               is_deleted   as isDeleted
+
+        from lawyer_system_prompt
+
+        where lawyer_id = #{lawyerId}
+
+          and is_deleted = 0
+
+    </select>
+
+
+
+    <!-- 2. 存在则更新，不存在则插入（用于保存/重置提示词） -->
+
+    <insert id="insertOrUpdate">
+
+        INSERT INTO lawyer_system_prompt
+
+            (lawyer_id, system_prompt, is_default, is_deleted)
+
+        VALUES
+
+            (#{lawyerId}, #{systemPrompt}, #{isDefault}, #{isDeleted})
+
+            ON DUPLICATE KEY UPDATE
+
+                                 system_prompt = #{systemPrompt},
+
+                                 is_default    = #{isDefault},
+
+                                 is_deleted    = #{isDeleted},
+
+                                 update_time   = NOW()
+
+    </insert>
+
+
+
+</mapper>

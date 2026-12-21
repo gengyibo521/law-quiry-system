@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.gengyibo.lawsystem.mapper.UserMapper">
+
+
+
+    <insert id="insertUserInfo" parameterType="com.gengyibo.lawsystem.entity.humanEntity.SysUserInfo" useGeneratedKeys="true" keyProperty="id">
+
+        INSERT INTO sys_user_info (
+
+            account,
+
+            password,
+
+            name,
+
+            avatar,
+
+            total_consultations,
+
+            success_rate,
+
+            following_lawyers,
+
+            phone,
+
+            email,
+
+            location,
+
+            is_lawyer,
+
+            lawyer_id,
+
+            register_date,
+
+            create_time,
+
+            update_time
+
+        ) VALUES (
+
+                     #{account},
+
+                     #{password},
+
+                     #{name},
+
+                     #{avatar},
+
+                     #{totalConsultations},
+
+                     #{successRate},
+
+                     #{followingLawyers},
+
+                     #{phone},
+
+                     #{email},
+
+                     #{location},
+
+                     #{isLawyer},
+
+                     #{lawyerId},
+
+                     #{registerDate},
+
+                     #{createTime},
+
+                     #{updateTime}
+
+                 )
+
+    </insert>
+
+    <update id="updateUserInfo" parameterType="com.gengyibo.lawsystem.dto.user.UpdateUserDTO">
+
+        UPDATE sys_user_info
+
+        <set>
+
+            <if test="account != null and account.trim() != ''">
+
+                account = #{account},
+
+            </if>
+
+            <if test="password != null and password.trim() != ''">
+
+                password = #{password},
+
+            </if>
+
+            <if test="name != null and name.trim() != ''">
+
+                name = #{name},
+
+            </if>
+
+            <if test="avatar != null and avatar.trim() != ''">
+
+                avatar = #{avatar},
+
+            </if>
+
+            <if test="totalConsultations != null">
+
+                total_consultations = #{totalConsultations},
+
+            </if>
+
+            <if test="successRate != null">
+
+                success_rate = #{successRate},
+
+            </if>
+
+            <if test="followingLawyers != null">
+
+                following_lawyers = #{followingLawyers},
+
+            </if>
+
+            <if test="phone != null and phone.trim() != ''">
+
+                phone = #{phone},
+
+            </if>
+
+            <if test="email != null and email.trim() != ''">
+
+                email = #{email},
+
+            </if>
+
+            <if test="location != null and location.trim() != ''">
+
+                location = #{location},
+
+            </if>
+
+            <if test="isLawyer != null">
+
+                is_lawyer = #{isLawyer},
+
+            </if>
+
+            <if test="lawyerId != null">
+
+                lawyer_id = #{lawyerId},
+
+            </if>
+
+            <if test="registerDate != null">
+
+                register_date = #{registerDate},
+
+            </if>
+
+            update_time = NOW()
+
+        </set>
+
+        WHERE id = #{id}
+
+    </update>
+
+
+
+</mapper>
+

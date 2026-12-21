@@ -1,0 +1,22 @@
+# Credentials and machine settings
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.claude/
+*.pem
+*.key
+application-local.*
+
+# Dependencies and build outputs
+node_modules/
+target/
+dist/
+*.class
+*.jar
+*.log
+logs/
+uploads/
+*.sql
+*.db

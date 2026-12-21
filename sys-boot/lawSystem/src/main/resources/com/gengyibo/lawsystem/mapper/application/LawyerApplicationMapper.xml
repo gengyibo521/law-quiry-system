@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.gengyibo.lawsystem.mapper.application.LawyerApplicationMapper">
+
+
+
+    <resultMap id="BaseResultMap" type="com.gengyibo.lawsystem.entity.Application.LawyerApplication">
+
+        <id column="id" property="id"/>
+
+        <result column="user_id" property="userId"/>
+
+        <result column="lawyer_name" property="lawyerName"/>
+
+        <result column="avatar_url" property="avatarUrl"/>
+
+        <result column="lawyer_id_card" property="lawyerIdCard"/>
+
+        <result column="law_firm" property="lawFirm"/>
+
+        <result column="area" property="area"/>
+
+        <result column="practice_year" property="practiceYear"/>
+
+        <result column="expertise" property="expertise"/>
+
+        <result column="introduction" property="introduction"/>
+
+        <result column="contact_info" property="contactInfo"/>
+
+        <result column="status" property="status"/>
+
+        <result column="submit_time" property="submitTime"/>
+
+        <result column="audit_time" property="auditTime"/>
+
+        <result column="auditor_id" property="auditorId"/>
+
+        <result column="reject_reason" property="rejectReason"/>
+
+        <result column="create_time" property="createTime"/>
+
+        <result column="update_time" property="updateTime"/>
+
+    </resultMap>
+
+
+
+    <sql id="Base_Column_List">
+
+        id, user_id, lawyer_name, avatar_url, lawyer_id_card, law_firm, area, practice_year,
+
+        expertise, introduction, contact_info, status, submit_time, audit_time, auditor_id,
+
+        reject_reason, create_time, update_time
+
+    </sql>
+
+
+
+    <insert id="insert" parameterType="com.gengyibo.lawsystem.entity.Application.LawyerApplication" useGeneratedKeys="true" keyProperty="id">
+
+        INSERT INTO lawyer_application (
+
+            user_id, lawyer_name, avatar_url, lawyer_id_card, law_firm, area, practice_year,
+
+            expertise, introduction, contact_info, status, submit_time, create_time, update_time
+
+        ) VALUES (
+
+                     #{userId}, #{lawyerName}, #{avatarUrl}, #{lawyerIdCard}, #{lawFirm}, #{area},
+
+                     #{practiceYear}, #{expertise}, #{introduction}, #{contactInfo}, #{status},
+
+                     #{submitTime}, #{createTime}, #{updateTime}
+
+                 )
+
+    </insert>
+
+
+
+    <update id="update" parameterType="com.gengyibo.lawsystem.entity.Application.LawyerApplication">
+
+        UPDATE lawyer_application
+
+        <set>
+
+            <if test="lawyerName != null">lawyer_name = #{lawyerName},</if>
+
+            <if test="avatarUrl != null">avatar_url = #{avatarUrl},</if>
+
+            <if test="lawyerIdCard != null">lawyer_id_card = #{lawyerIdCard},</if>
+
+            <if test="lawFirm != null">law_firm = #{lawFirm},</if>
+
+            <if test="area != null">area = #{area},</if>
+
+            <if test="practiceYear != null">practice_year = #{practiceYear},</if>
+
+            <if test="expertise != null">expertise = #{expertise},</if>
+
+            <if test="introduction != null">introduction = #{introduction},</if>
+
+            <if test="contactInfo != null">contact_info = #{contactInfo},</if>
+
+            <if test="status != null">status = #{status},</if>
+
+            <if test="submitTime != null">submit_time = #{submitTime},</if>
+
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+
+        </set>
+
+        WHERE id = #{id}
+
+    </update>
+
+
+
+    <select id="selectById" resultMap="BaseResultMap">
+
+        SELECT
+
+        <include refid="Base_Column_List"/>
+
+        FROM lawyer_application WHERE id = #{id}
+
+    </select>
+
+
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+
+        SELECT
+
+        <include refid="Base_Column_List"/>
+
+        FROM lawyer_application
+
+        WHERE user_id = #{userId}
+
+        ORDER BY create_time DESC
+
+    </select>
+
+
+
+    <select id="selectByUserIdAndStatus" resultMap="BaseResultMap">
+
+        SELECT
+
+        <include refid="Base_Column_List"/>
+
+        FROM lawyer_application
+
+        WHERE user_id = #{userId} AND status = #{status}
+
+        LIMIT 1
+
+    </select>
+
+
+
+    <delete id="deleteById">
+
+        DELETE FROM lawyer_application WHERE id = #{id}
+
+    </delete>
+
+</mapper>
+

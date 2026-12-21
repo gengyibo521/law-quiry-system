@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.gengyibo.lawsystem.mapper.application.LawyerCancelRecordMapper">
+
+
+
+    <resultMap id="BaseResultMap" type="com.gengyibo.lawsystem.entity.Application.LawyerCancelRecord">
+
+        <id column="id" property="id"/>
+
+        <result column="user_id" property="userId"/>
+
+        <result column="lawyer_id" property="lawyerId"/>
+
+        <result column="lawyer_name" property="lawyerName"/>
+
+        <result column="law_firm" property="lawFirm"/>
+
+        <result column="area" property="area"/>
+
+        <result column="expertise" property="expertise"/>
+
+        <result column="cancel_reason" property="cancelReason"/>
+
+        <result column="previous_status" property="previousStatus"/>
+
+        <result column="current_status" property="currentStatus"/>
+
+        <result column="cancel_time" property="cancelTime"/>
+
+        <result column="operator_id" property="operatorId"/>
+
+        <result column="create_time" property="createTime"/>
+
+    </resultMap>
+
+
+
+    <insert id="insert" parameterType="com.gengyibo.lawsystem.entity.Application.LawyerCancelRecord" useGeneratedKeys="true" keyProperty="id">
+
+        INSERT INTO lawyer_cancel_record (
+
+            user_id, lawyer_id, lawyer_name, law_firm, area, expertise,
+
+            cancel_reason, previous_status, current_status, cancel_time,
+
+            operator_id, create_time
+
+        ) VALUES (
+
+                     #{userId}, #{lawyerId}, #{lawyerName}, #{lawFirm}, #{area}, #{expertise},
+
+                     #{cancelReason}, #{previousStatus}, #{currentStatus}, #{cancelTime},
+
+                     #{operatorId}, NOW()
+
+                 )
+
+    </insert>
+
+
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+
+        SELECT * FROM lawyer_cancel_record
+
+        WHERE user_id = #{userId}
+
+        ORDER BY cancel_time DESC
+
+    </select>
+
+
+
+    <select id="selectByLawyerId" resultMap="BaseResultMap">
+
+        SELECT * FROM lawyer_cancel_record
+
+        WHERE lawyer_id = #{lawyerId}
+
+            LIMIT 1
+
+    </select>
+
+
+
+</mapper>
+

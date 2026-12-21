@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.gengyibo.lawsystem.mapper.UserConsultApplyMapper">
+
+
+
+    <resultMap id="userConsultApplyMap" type="com.gengyibo.lawsystem.entity.humanEntity.UserConsultApply">
+
+        <id property="id" column="id"/>
+
+        <result property="userId" column="user_id"/>
+
+        <result property="lawyerId" column="lawyer_id"/>
+
+        <result property="consultType" column="consult_type"/>
+
+        <result property="title" column="title"/>
+
+        <result property="description" column="description"/>
+
+        <result property="applyTime" column="apply_time"/>
+
+        <result property="applyStatus" column="apply_status"/>
+
+        <result property="applyStatusText" column="apply_status_text"/>
+
+        <result property="responseContent" column="response_content"/>
+
+        <result property="responseTime" column="response_time"/>
+
+        <result property="isResolved" column="is_resolved"/>
+
+        <result property="createTime" column="create_time"/>
+
+        <result property="updateTime" column="update_time"/>
+
+        <result property="lawyerUserId" column="lawyer_user_id"/>
+
+        <result property="isPublicHelp" column="is_public_help"/>
+
+    </resultMap>
+
+
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+
+        INSERT INTO user_consult_apply (
+
+        user_id,
+
+        lawyer_id,
+
+        consult_type,
+
+        title,
+
+        description,
+
+        apply_time,
+
+        apply_status,
+
+        response_content,
+
+        response_time,
+
+        is_resolved,
+
+        create_time,
+
+        update_time,
+
+        lawyer_user_id,
+
+        is_public_help
+
+        ) VALUES (
+
+        #{userId},
+
+        #{lawyerId},
+
+        #{consultType},
+
+        #{title},
+
+        #{description},
+
+        #{applyTime},
+
+        #{applyStatus},
+
+        #{responseContent},
+
+        #{responseTime},
+
+        #{isResolved},
+
+        #{createTime},
+
+        #{updateTime},
+
+        #{lawyerUserId},
+
+        #{isPublicHelp}
+
+        )
+
+    </insert>
+
+
+
+    <select id="selectById" resultMap="userConsultApplyMap">
+
+        SELECT * FROM user_consult_apply WHERE id = #{id}
+
+    </select>
+
+
+
+    <select id="selectByUserId" resultMap="userConsultApplyMap">
+
+        SELECT * FROM user_consult_apply WHERE user_id = #{userId} and is_public_help = 1 ORDER BY apply_time DESC
+
+    </select>
+
+
+
+    <select id="selectByLawyerId" resultMap="userConsultApplyMap">
+
+        SELECT * FROM user_consult_apply WHERE lawyer_id = #{lawyerId} ORDER BY apply_time DESC
+
+    </select>
+
+
+
+    <select id="selectPublicApplies" resultMap="userConsultApplyMap">
+
+        SELECT * FROM user_consult_apply WHERE is_public_help = 1 ORDER BY apply_time DESC
+
+    </select>
+
+    <select id="selectAllApplies" resultType="com.gengyibo.lawsystem.entity.humanEntity.UserConsultApply">
+
+        SELECT * FROM user_consult_apply WHERE user_id = #{userId} ORDER BY apply_time DESC
+
+    </select>
+
+    <select id="selectByDto" resultType="com.gengyibo.lawsystem.entity.humanEntity.UserConsultApply">
+
+        SELECT * FROM user_consult_apply
+
+        <where>
+
+            <if test="lawyerUserId != null">AND lawyer_user_id = #{lawyerUserId}</if>
+
+            <if test="lawyerId != null">AND lawyer_id = #{lawyerId}</if>
+
+            <if test="isPublicHelp != null">AND is_public_help = #{isPublicHelp}</if>
+
+            <if test="userId != null">AND user_id = #{userId}</if>
+
+            <if test="applyStatus != null">AND apply_status = #{applyStatus}</if>
+
+            <if test="isResolved != null">AND is_resolved = #{isResolved}</if>
+
+        </where>
+
+        ORDER BY apply_time DESC
+
+    </select>
+
+    <select id="selectByCount" resultType="java.lang.Integer">
+
+        SELECT COUNT(*) FROM user_consult_apply
+
+        <where>
+
+            <if test="lawyerUserId != null">AND lawyer_user_id = #{lawyerUserId}</if>
+
+            <if test="lawyerId != null">AND lawyer_id = #{lawyerId}</if>
+
+            <if test="isPublicHelp != null">AND is_public_help = #{isPublicHelp}</if>
+
+            <if test="userId != null">AND user_id = #{userId}</if>
+
+
+
+            <!-- 这里修复了 -->
+
+            <if test="applyStatus != null">AND apply_status &lt;&gt; #{applyStatus}</if>
+
+
+
+            <if test="isResolved != null">AND is_resolved = #{isResolved}</if>
+
+        </where>
+
+    </select>
+
+    <select id="selectLawyerCountByUserId" resultType="java.lang.Integer">
+
+        SELECT COUNT(DISTINCT lawyer_id)
+
+        FROM user_consult_apply
+
+        WHERE user_id = #{userId}
+
+    </select>
+
+
+
+
+
+    <update id="update">
+
+        UPDATE user_consult_apply
+
+        <set>
+
+            <if test="userId != null">user_id = #{userId},</if>
+
+            <if test="lawyerId != null">lawyer_id = #{lawyerId},</if>
+
+            <if test="consultType != null">consult_type = #{consultType},</if>
+
+            <if test="title != null">title = #{title},</if>
+
+            <if test="description != null">description = #{description},</if>
+
+            <if test="applyTime != null">apply_time = #{applyTime},</if>
+
+            <if test="applyStatus != null">apply_status = #{applyStatus},</if>
+
+            <if test="responseContent != null">response_content = #{responseContent},</if>
+
+            <if test="responseTime != null">response_time = #{responseTime},</if>
+
+            <if test="isResolved != null">is_resolved = #{isResolved},</if>
+
+            <if test="lawyerUserId != null">lawyer_user_id = #{lawyerUserId},</if>
+
+            <if test="isPublicHelp != null">is_public_help = #{isPublicHelp},</if>
+
+            update_time = #{updateTime}
+
+        </set>
+
+        WHERE id = #{id}
+
+    </update>
+
+    <update id="updateReject">
+
+        UPDATE user_consult_apply
+
+        <set>
+
+            lawyer_id = #{lawyerId},
+
+            apply_status = #{applyStatus},
+
+            response_content = #{responseContent},
+
+            response_time = #{responseTime},
+
+            is_resolved = #{isResolved},
+
+            lawyer_user_id = #{lawyerUserId},
+
+            update_time = #{updateTime}
+
+        </set>
+
+        WHERE id = #{id}
+
+    </update>
+
+
+
+    <delete id="deleteById">
+
+        DELETE FROM user_consult_apply WHERE id = #{id}
+
+    </delete>
+
+</mapper>

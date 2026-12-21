@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.gengyibo.lawsystem.mapper.application.LawyerApplicationExperienceMapper">
+
+
+
+    <resultMap id="BaseResultMap" type="com.gengyibo.lawsystem.entity.Application.LawyerApplicationExperience">
+
+        <id column="id" property="id"/>
+
+        <result column="application_id" property="applicationId"/>
+
+        <result column="start_time" property="startTime"/>
+
+        <result column="end_time" property="endTime"/>
+
+        <result column="experience_content" property="experienceContent"/>
+
+        <result column="create_time" property="createTime"/>
+
+    </resultMap>
+
+
+
+    <sql id="Base_Column_List">
+
+        id, application_id, start_time, end_time, experience_content, create_time
+
+    </sql>
+
+
+
+    <insert id="insert" parameterType="com.gengyibo.lawsystem.entity.Application.LawyerApplicationExperience" useGeneratedKeys="true" keyProperty="id">
+
+        INSERT INTO lawyer_application_experience (
+
+            application_id, start_time, end_time, experience_content, create_time
+
+        ) VALUES (
+
+                     #{applicationId}, #{startTime}, #{endTime}, #{experienceContent}, #{createTime}
+
+                 )
+
+    </insert>
+
+
+
+    <insert id="insertBatch">
+
+        INSERT INTO lawyer_application_experience (
+
+        application_id, start_time, end_time, experience_content, create_time
+
+        ) VALUES
+
+        <foreach collection="experiences" item="experience" separator=",">
+
+            (
+
+            #{experience.applicationId}, #{experience.startTime}, #{experience.endTime},
+
+            #{experience.experienceContent}, #{experience.createTime}
+
+            )
+
+        </foreach>
+
+    </insert>
+
+
+
+    <select id="selectByApplicationId" resultMap="BaseResultMap">
+
+        SELECT
+
+        <include refid="Base_Column_List"/>
+
+        FROM lawyer_application_experience
+
+        WHERE application_id = #{applicationId}
+
+        ORDER BY start_time DESC, id DESC
+
+    </select>
+
+
+
+    <delete id="deleteByApplicationId">
+
+        DELETE FROM lawyer_application_experience WHERE application_id = #{applicationId}
+
+    </delete>
+
+
+
+    <delete id="deleteById">
+
+        DELETE FROM lawyer_application_experience WHERE id = #{id}
+
+    </delete>
+
+</mapper>
+

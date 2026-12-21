@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.gengyibo.lawsystem.mapper.firstPage.CaseImagesMapper">
+
+
+
+    <resultMap id="BaseResultMap" type="com.gengyibo.lawsystem.entity.firstPage.CaseImages">
+
+        <id property="id" column="id"/>
+
+        <result property="bizType" column="biz_type"/>
+
+        <result property="lawyerCasesId" column="lawyer_cases_id"/>
+
+        <result property="legalHelpId" column="legal_help_id"/>
+
+        <result property="imageName" column="image_name"/>
+
+        <result property="imageUrl" column="image_url"/>
+
+        <result property="sort" column="sort"/>
+
+        <result property="createTime" column="create_time"/>
+
+    </resultMap>
+
+
+
+    <sql id="Base_Column_List">
+
+        id, biz_type, lawyer_cases_id, legal_help_id, image_name, image_url, sort, create_time
+
+    </sql>
+
+
+
+    <select id="selectByLawyerCasesId" resultMap="BaseResultMap">
+
+        SELECT
+
+        <include refid="Base_Column_List"/>
+
+        FROM case_images
+
+        WHERE lawyer_cases_id = #{lawyerCasesId}
+
+        ORDER BY sort ASC
+
+    </select>
+
+
+
+    <select id="selectByLegalHelpId" resultMap="BaseResultMap">
+
+        SELECT
+
+        <include refid="Base_Column_List"/>
+
+        FROM case_images
+
+        WHERE legal_help_id = #{legalHelpId}
+
+        ORDER BY sort ASC
+
+    </select>
+
+
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+
+        INSERT INTO case_images (
+
+            biz_type,
+
+            lawyer_cases_id,
+
+            legal_help_id,
+
+            image_name,
+
+            image_url,
+
+            sort,
+
+            create_time
+
+        ) VALUES (
+
+                     #{bizType},
+
+                     #{lawyerCasesId},
+
+                     #{legalHelpId},
+
+                     #{imageName},
+
+                     #{imageUrl},
+
+                     #{sort},
+
+                     #{createTime}
+
+                 )
+
+    </insert>
+
+
+
+    <delete id="deleteById">
+
+        DELETE FROM case_images WHERE id = #{id}
+
+    </delete>
+
+
+
+    <delete id="deleteByLawyerCasesId">
+
+        DELETE FROM case_images WHERE lawyer_cases_id = #{lawyerCasesId}
+
+    </delete>
+
+
+
+    <delete id="deleteByLegalHelpId">
+
+        DELETE FROM case_images WHERE legal_help_id = #{legalHelpId}
+
+    </delete>
+
+</mapper>

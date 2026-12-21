@@ -1,0 +1,84 @@
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+# Spring 应用配置
+spring:
+  websocket:
+    max-session-id-length: 128
+  application:
+    name: lawSystem
+  main:
+    web-application-type: servlet # 用于开启 WebSocket 支持
+
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/law_system?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+
+  # Jackson 配置（用于 JSON 序列化）
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+# MyBatis 配置
+mybatis:
+  # Mapper XML 文件位置
+  mapper-locations: classpath:mapper/*.xml
+  # 实体类包路径
+  type-aliases-package: com.gengyibo.lawsystem.entity
+  configuration:
+    # 开启驼峰命名转换
+    map-underscore-to-camel-case: true
+    # 打印 SQL 日志（开发环境可开启，生产环境建议关闭）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.gengyibo.lawsystem: DEBUG
+    com.gengyibo.lawsystem.mapper: DEBUG
+    dev.langchain4j: debug
+pagehelper:
+  helper-dialect: mysql   # 数据库类型
+  reasonable: true        # 合理化分页
+  support-methods-arguments: true  # 支持方法参数传分页参数
+# 阿里百炼/通义千问 配置（核心：替换为自己的API_KEY）
+# 通义千问配置
+    # 模型：qwen-turbo/qwen-plus/qwen-max# 替换为实际的千问API密钥
+langchain4j:
+  community:
+    dashscope:
+      embedding-model:
+        api-key: ${DASHSCOPE_API_KEY}
+        modelName: text-embedding-v3
+      streaming-chat-model:
+        api-key: ${DASHSCOPE_API_KEY}
+        modelName: qwen-flash
+      streaming-vision-model:
+        api-key: ${DASHSCOPE_API_KEY}
+        modelName: qwen3-vl-flash
+#      chat-model:
+#        modelName: qwen-flash
+
+aliyun:
+  asr:
+    api-key: ${DASHSCOPE_API_KEY}
+#向量库的配置
+pinecone:
+  api-key: ${PINECONE_API_KEY}
+  environment: us-east-1
+  index-name: law-system
+  namespace: lawyer-0
+  namespace-prefix: lawyer-
+# Knife4j 增强配置
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
